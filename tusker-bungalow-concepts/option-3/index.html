@@ -132,31 +132,13 @@ body.marking #stage canvas{cursor:crosshair}
 .lbl span{color:var(--soft);font-variant-numeric:tabular-nums}
 #loader{position:fixed;inset:0;display:grid;place-items:center;background:#000;z-index:20;transition:opacity .8s}
 #loader div{text-align:center}#loader p{color:var(--soft);font-size:13px;margin:0}
-/* Dec 22 (Neil): the loading screen says "Loading Concept", on black in a soft orange. The letters of Concept drop in, a gabled roof settles on
-   them, the chimney smokes and a light comes on in the o. Only transform and opacity move, so it keeps playing while the model is being built. */
-#loader .lc{display:flex;flex-direction:column;align-items:center;color:#F2A15F;font-family:var(--body);-webkit-font-smoothing:antialiased}
-#loader .lc-h{position:relative;font-size:clamp(54px,12.5vw,112px);margin-top:.68em}
-#loader .lc-w{position:relative;font-weight:600;line-height:1;white-space:nowrap}
-#loader .lc-w span{display:inline-block;position:relative;animation:lcDrop 5.6s infinite both}
-#loader .lc-w span:nth-child(2){animation-delay:.09s}#loader .lc-w span:nth-child(3){animation-delay:.18s}#loader .lc-w span:nth-child(4){animation-delay:.27s}
-#loader .lc-w span:nth-child(5){animation-delay:.36s}#loader .lc-w span:nth-child(6){animation-delay:.45s}#loader .lc-w span:nth-child(7){animation-delay:.54s}
-#loader .lc-w .o i{position:absolute;left:50%;top:63%;width:.68em;height:.68em;margin:-.34em 0 0 -.34em;border-radius:50%;background:radial-gradient(circle,#FFF0D6 0%,#FFC87F 30%,rgba(255,150,70,.45) 52%,rgba(255,150,70,0) 72%);z-index:-1;animation:lcGlow 5.6s ease infinite both}
-#loader .lc-rf{position:absolute;left:-9%;right:-9%;bottom:calc(100% - .125em);height:.77em;animation:lcRoof 5.6s infinite both}
-#loader .lc-rf svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
-#loader .lc-ch{position:absolute;left:69%;top:.07em;width:.16em;height:.375em;box-sizing:border-box;border:.036em solid #F2A15F;border-bottom:0;border-radius:2px 2px 0 0}
-#loader .lc-sm{position:absolute;left:calc(69% - .01em);top:-.11em;width:.18em;height:.18em;border-radius:50%;background:radial-gradient(circle,rgba(242,161,95,.55),rgba(242,161,95,0) 70%);opacity:0;animation:lcSmoke 2.7s ease-out infinite}
-#loader .lc-sm.s2{animation-delay:.9s}#loader .lc-sm.s3{animation-delay:1.8s}
-#loader .lc-gd{position:absolute;left:-.62em;right:-.62em;top:calc(100% + 6px);height:1px;background:rgba(242,161,95,.5);animation:lcLine 5.6s ease infinite both}
-#loader .lc-lab{margin-top:24px;font-size:13px;font-weight:500;letter-spacing:.42em;text-indent:.42em;text-transform:uppercase;color:#B97A48;animation:lcLab 5.6s ease infinite both}
-#loader #ld-p{margin-top:14px;color:#8d6a4c;font-size:12.5px}
-#loader.stuck .lc *{animation-play-state:paused}
-@keyframes lcDrop{0%{transform:translateY(-1.34em);opacity:0;animation-timing-function:cubic-bezier(.3,1.45,.55,1)}13%,88%{transform:translateY(0);opacity:1}96%,100%{transform:translateY(0);opacity:0}}
-@keyframes lcRoof{0%,30%{transform:translateY(-.625em);opacity:0;animation-timing-function:cubic-bezier(.3,1.4,.55,1)}44%,88%{transform:translateY(0);opacity:1}96%,100%{opacity:0}}
-@keyframes lcGlow{0%,48%{opacity:0}58%,88%{opacity:1}96%,100%{opacity:0}}
-@keyframes lcSmoke{0%{transform:translate(0,0) scale(.5);opacity:0}25%{opacity:.85}100%{transform:translate(.143em,-.464em) scale(1.9);opacity:0}}
-@keyframes lcLine{0%{transform:scaleX(0)}12%,88%{transform:scaleX(1);opacity:1}96%,100%{opacity:0}}
-@keyframes lcLab{0%,8%{opacity:0}20%,88%{opacity:1}96%,100%{opacity:0}}
-@media (prefers-reduced-motion:reduce){#loader .lc *{animation:none!important}#loader .lc-sm{display:none}}
+/* Dec 23 (Neil): the loading screen is one word, Loading, in the middle of the black screen, in draft 1's orange Outfit, fading in and out.
+   Only opacity moves, so it keeps playing while the model is being built. The status line under it shows only if the model cannot start. */
+#loader .lc{font-family:var(--body);font-weight:600;font-size:clamp(48px,9vw,112px);line-height:1.1;color:#F2A15F;-webkit-font-smoothing:antialiased;animation:lcFade 2.8s ease-in-out infinite both}
+@keyframes lcFade{0%,100%{opacity:0}45%,55%{opacity:1}}
+#loader #ld-p{display:none;margin-top:16px;color:#8d6a4c;font-size:13px}
+#loader.stuck #ld-p{display:block}#loader.stuck .lc{animation:none}
+@media (prefers-reduced-motion:reduce){#loader .lc{animation:none}}
 #stick{left:max(18px,env(safe-area-inset-left,0px));bottom:200px;width:116px;height:116px;border-radius:50%;touch-action:none}
 #knob{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:var(--accent);opacity:.92;pointer-events:none}
 /* full screen: the scene fills the window and every panel steps aside; only Walk and the exit button stay (the panels come back on exit) */
@@ -306,7 +288,7 @@ body.fs #tr .bar button.on{opacity:1}
   <button id="mk-show" class="tog on">Show marks: on</button></div>
 <div id="mn-go" class="menu panel" role="menu" aria-label="Go to a viewpoint" hidden><div class="mh">Go to</div><div class="col" id="views" aria-label="Viewpoints"></div></div>
 
-<div id="loader"><div><div class="lc" role="img" aria-label="Loading Concept"><div class="lc-h"><div class="lc-rf" aria-hidden="true"><i class="lc-ch"></i><i class="lc-sm"></i><i class="lc-sm s2"></i><i class="lc-sm s3"></i><svg viewBox="0 0 100 40" preserveAspectRatio="none"><polygon points="2,40 50,2 98,40" fill="#000"/><polyline points="2,39 50,2 98,39" fill="none" stroke="#F2A15F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg></div><div class="lc-w" aria-hidden="true"><span>C</span><span class="o">o<i></i></span><span>n</span><span>c</span><span>e</span><span>p</span><span>t</span><i class="lc-gd"></i></div></div><div class="lc-lab" aria-hidden="true">Loading</div></div>
+<div id="loader"><div><div class="lc" role="status">Loading</div>
   <p id="ld-p">Firing roof tiles, hanging the teak doors</p>
   <p class="why late" id="ld-why">Still on this screen? This 3D model needs a full web browser. On an iPhone, a file opened from <b>Files</b>, <b>WhatsApp</b> or <b>Mail</b> only shows a preview, which cannot run it: open the shared link in <b>Safari</b> or <b>Chrome</b> instead.</p></div></div>
 <noscript><style>#loader .why.late{display:none!important}#loader .lc,#ld-p{display:none}</style><div style="position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:#000;color:#f3ead8;font:15px/1.55 system-ui,-apple-system,sans-serif;text-align:center;padding:24px">
